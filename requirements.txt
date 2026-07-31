@@ -1,0 +1,87 @@
+# BallonsTranslator-Pro — Python 3.8+ (3.10+ recommended). See docs/OPTIONAL_DEPENDENCIES.md for conflicts.
+# Core deps for first run. launch.py installs PyTorch (CUDA/CPU/ROCm) automatically; use TORCH_COMMAND to override.
+# See https://pytorch.org/ for manual PyTorch install.
+
+packaging
+PyQt6-Qt6>=6.6.2 ; python_version > "3.8"
+PyQt6>=6.6.1 ; python_version > "3.8"
+PyQt5-Qt5>=5.15.2 ; python_version <= "3.8"
+PyQt5>=5.15.10 ; python_version <= "3.8"
+numpy<2
+urllib3
+jaconv
+torch
+torchvision
+# >=4.56 for core; >=5.0 needed for GLM-OCR and some HF modules. Do not pin to 4.57.1 or install will downgrade and break them.
+transformers>=4.57.6
+mecab-python3; sys_platform == 'darwin'
+fugashi
+unidic_lite
+tqdm
+opencv-python>=4.8.1.78; sys_platform == 'win32' or sys_platform == 'linux'
+opencv-python>=4.8.1.78,<=4.10.0.82 ; sys_platform == 'darwin'
+shapely
+pyclipper
+einops
+termcolor
+bs4
+deepl>=1.16.0
+qtpy
+spacy-pkuseg
+# sentencepiece 0.2.2 crashes on import on Windows ("Windows fatal exception: access
+# violation", reported on CPython 3.11), killing the app before the UI opens (issue #155).
+sentencepiece==0.2.1 ; sys_platform == 'win32'
+sentencepiece ; sys_platform != 'win32'
+ctranslate2
+python-docx
+docx2txt
+piexif
+pynput
+ordered-set
+opencc-python-reimplemented
+requests
+ultralytics>=8.4.14
+beautifulsoup4
+colorama
+openai>=2.8.1  # LLM API translator + Video translator flow fixer (local/OpenRouter/OpenAI)
+# Optional: accurate token counts for the LLM prior-context budget (see doc/LLM_TRANSLATION_CONTEXT.md).
+# Without it a deterministic estimate is used.
+tiktoken>=0.7.0
+pydantic
+pyyaml
+natsort
+py7zr
+multivolumefile
+httpx[socks,brotli]
+langdetect
+translators==5.9.5
+json5
+Pillow>=10.0.0
+pillow-jxl-plugin>=1.3.4
+# Optional: OCR spell check (General → Spell check OCR result). Requires system Hunspell/dicts (e.g. libenchant-dev + enchant-2 on Linux).
+pyenchant
+pywin32; sys_platform == 'win32'
+winsdk; sys_platform == 'win32'
+brotlicffi; sys_platform == 'win32'
+msl-loadlib; sys_platform == 'win32'
+pyobjc-core; sys_platform == 'darwin'
+pyobjc-framework-cocoa; sys_platform == 'darwin'
+pyobjc-framework-coreml; sys_platform == 'darwin'
+pyobjc-framework-quartz; sys_platform == 'darwin'
+pyobjc-framework-vision; sys_platform == 'darwin'
+# Optional: RapidOCR detector + OCR (lightweight, ONNX). Enables rapidocr_det and rapidocr in Config.
+rapidocr-onnxruntime
+# Optional: Gemini/Mistral translators (Config → Translator → Gemini_neverliie / Mistral_neverliie).
+neverliie-ai-sdk
+betterproto
+protobuf>=3.20.0
+# Optional: MangaForFree/ToonGod and Generic chapter URL when "Use browser (Playwright)" is enabled.
+playwright>=1.40.0
+# Optional: Open CBR/RAR comic archives (File → Open CBR). Requires WinRAR or 7-Zip (UnRAR) in PATH.
+rarfile
+# Optional: Video translator — Audio (ASR) source. Enables speech-to-text from video audio (pip install faster-whisper if not installed).
+faster-whisper
+# Optional: Live translator screen capture backend (cross-platform).
+mss
+# Optional: Video translator — ASR "Separate vocals" to reduce music noise before transcription (pip install demucs).
+demucs

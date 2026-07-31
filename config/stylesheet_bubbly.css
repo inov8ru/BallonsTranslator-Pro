@@ -1,0 +1,279 @@
+/* ========== Bubbly UI: rounder corners, softer look ========== */
+/* Loaded only when Config → Display → Bubbly UI (or View → Bubbly UI) is on. */
+QPushButton {
+    border-radius: 10px;
+    padding: 4px 12px;
+    border: 1px solid @borderColor;
+}
+
+QPushButton:hover {
+    background-color: #cad7ed;
+    border: 1px solid @accentColor;
+}
+
+QPushButton:pressed {
+    background-color: @accentColorRgba35;
+    border: 1px solid @accentColor;
+}
+
+QPushButton:focus {
+    border: 1px solid @accentColor;
+    outline: none;
+}
+
+/* Primary action buttons (Run) — left bar and bottom bar */
+QPushButton#LeftBarRunBtn,
+QPushButton#BottomBarRunBtn {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 @progressChunkStart, stop:1 @progressChunkEnd);
+    color: white;
+    border: 1px solid @borderColor;
+    font-weight: bold;
+}
+
+QPushButton#LeftBarRunBtn:hover,
+QPushButton#BottomBarRunBtn:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 @progressChunkStart, stop:1 @progressChunkEnd);
+    color: white;
+}
+
+TitleBarToolBtn {
+    border-radius: 8px;
+}
+
+TitleBarToolBtn:hover {
+    border-radius: 8px;
+    background-color: @accentColor;
+    color: whitesmoke;
+}
+
+/* Primary action (Pipeline) — accent on hover only so title bar matches other buttons at start */
+TitleBarToolBtn#PipelineRunBtn:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 @progressChunkStart, stop:1 @progressChunkEnd);
+    color: white;
+    border: 1px solid @borderColor;
+}
+
+QComboBox {
+    border-radius: 8px;
+}
+
+QComboBox:focus {
+    border: 1px solid @accentColor;
+}
+
+QLineEdit {
+    border-radius: 8px;
+}
+
+QLineEdit:focus {
+    border: 1px solid @accentColor;
+}
+
+QPlainTextEdit {
+    border-radius: 8px;
+}
+
+QPlainTextEdit:focus {
+    border: 1px solid @accentColor;
+}
+
+QMenu {
+    border-radius: 10px;
+    padding: 6px 0px;
+}
+
+QMenu::item {
+    border-radius: 6px;
+    margin: 2px 8px;
+    min-height: 28px;
+    padding: 2px 4px;
+}
+
+QMenu::separator {
+    height: 6px;
+    margin: 4px 8px;
+}
+
+QMenu::item:selected {
+    background-color: @accentColorRgba20;
+    border-radius: 6px;
+}
+
+QGroupBox {
+    border-radius: 10px;
+}
+
+PanelAreaContent,
+PanelArea {
+    border-radius: 12px;
+}
+
+PanelGroupBox {
+    border-radius: 10px;
+}
+
+ConfigBlock,
+ConfigSubBlock {
+    border-radius: 10px;
+}
+
+ConfigSubBlock:hover {
+    border-radius: 8px;
+    background-color: @accentColorRgba20;
+}
+
+QScrollBar::handle:vertical {
+    border-radius: 6px;
+}
+
+QScrollBar::handle:horizontal {
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical:hover,
+QScrollBar::handle:horizontal:hover {
+    border-radius: 6px;
+}
+
+SourceTextEdit,
+TransTextEdit {
+    border-radius: 10px;
+}
+
+QListWidget {
+    border-radius: 8px;
+}
+
+ConfigTable {
+    border-radius: 8px;
+}
+
+OpenBtn {
+    border-radius: 10px;
+}
+
+DrawToolCheckBox::indicator {
+    border-radius: 10px;
+}
+
+ColorPickerLabel {
+    border-radius: 8px;
+}
+
+ColorPickerLabel:hover {
+    border-radius: 8px;
+}
+
+AlignmentChecker::indicator {
+    border-radius: 6px;
+}
+
+QFontChecker::indicator {
+    border-radius: 6px;
+}
+
+QProgressBar {
+    border-radius: 8px;
+    border: 1px solid @borderColor;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    border-radius: 6px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 @progressChunkStart, stop:1 @progressChunkEnd);
+}
+
+QLabel#TitleLabel {
+    padding: 2px 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.FadeLabel,
+QLabel#angleLabel {
+    border-radius: 12px;
+}
+
+
+/* === Neo-glass uplift for major UI refresh === */
+QMainWindow, Widget {
+    background-color: @qwidgetBackgroundColor;
+}
+
+QMenu, QToolTip {
+    border: 1px solid @accentColorRgba35;
+    background-color: @emptyContentBackgroundColor;
+}
+
+PanelAreaContent, ConfigBlock, ConfigSubBlock, ConfigTable, QGroupBox {
+    border: 1px solid @accentColorRgba20;
+    background-color: @emptyContentBackgroundColor;
+}
+
+QLineEdit, QComboBox, QPlainTextEdit, SourceTextEdit, TransTextEdit {
+    border: 1px solid @accentColorRgba35;
+    selection-background-color: @accentColorRgba80;
+}
+
+QLineEdit:hover, QComboBox:hover, QPlainTextEdit:hover {
+    border: 1px solid @accentColor;
+}
+
+QPushButton#LeftBarRunBtn, QPushButton#BottomBarRunBtn, TitleBarToolBtn#PipelineRunBtn {
+    border: 1px solid @accentColorRgba80;
+    min-height: 28px;
+}
+
+QPushButton#LeftBarRunBtn:focus, QPushButton#BottomBarRunBtn:focus {
+    border: 2px solid @accentColor;
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 @accentColorRgba35, stop:1 @accentColorRgba80);
+}
+
+PipelineInsightsWidget {
+    border: 1px solid @accentColorRgba35;
+    border-radius: 12px;
+    background-color: @emptyContentBackgroundColor;
+}
+QLabel#PipelineInsightsTitle {
+    font-weight: 700;
+    font-size: 14px;
+}
+QFrame#PipelineCard {
+    border: 1px solid @accentColorRgba35;
+    border-radius: 12px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 @accentColorRgba20, stop:1 transparent);
+}
+QLabel#PipelineJobLabel {
+    color: @accentColor;
+    font-weight: 600;
+}
+QLabel#PipelineInsightsWarningBadge {
+    border-radius: 10px;
+    border: 1px solid @accentColorRgba80;
+    background-color: @accentColorRgba20;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+PipelineInsightsWidget QPushButton {
+    min-height: 28px;
+    border-radius: 10px;
+}
+PipelineInsightsWidget QListWidget {
+    border: 1px solid @accentColorRgba20;
+    border-radius: 10px;
+    background-color: @accentColorRgba20;
+}

@@ -1,0 +1,212 @@
+name: Bug Report
+title: "Bug Report:"
+description: Report a bug in BallonsTranslator Pro
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before You Begin
+
+        🚨 **Please follow these steps before creating an issue** 🚨
+
+        1. Ensure your repository is up-to-date:
+           - `git pull` (or `.\git\bin\git.exe pull` / `.\PortableGit\bin\git.exe pull` on Windows)
+        2. Check if a similar issue already exists.
+        3. Provide as much detail as possible, including crash logs (if applicable).
+
+        **This is the BallonsTranslator Pro fork.** If your issue is about the original BallonsTranslator, please report it upstream.
+
+        **Tip:** If a module does not appear in the detector/OCR/translator dropdowns, enable **Config → General → Startup → Dev mode (show all modules)** to list all modules (including not-yet-downloaded).
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Version Info
+      description: |
+        Copy from the console output when the app starts (if missing, save project and restart):
+        - Python version and interpreter path
+        - Application version, branch, Commit hash
+      placeholder: |
+        Example:
+        Python version: 3.10.11 (...)
+        Python executable: C:\...\python.exe
+        Version: 1.5.0
+        Branch: main
+        Commit hash: 9a0e75f...
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Description of the Problem
+      description: |
+        Describe the bug in detail and provide steps to reproduce.
+  - type: markdown
+    attributes:
+      value: |
+        ### Affected Modules (BallonsTranslator Pro)
+        If the issue is related to specific modules, select each that applies. Otherwise choose "Not applicable".
+  - type: dropdown
+    attributes:
+      label: Text Detector
+      options:
+        - Not applicable
+        - callisto_ocr_det
+        - ctd
+        - craft_det
+        - dptext_detr
+        - easyocr_det
+        - hf_object_det
+        - hunyuan_ocr_det
+        - magi_det
+        - mmocr_det
+        - olm_ocr_det
+        - paddle_det
+        - paddle_det_v5
+        - qwen2_vl_ocr_2b_det
+        - stariver_ocr
+        - surya_det
+        - swintextspotter_v2
+        - textmamba_det
+        - ysgyolo
+  - type: dropdown
+    attributes:
+      label: OCR
+      options:
+        - Not applicable
+        - bing_ocr
+        - callisto_ocr
+        - chandra_ocr
+        - deepseek_ocr
+        - docowl2_ocr
+        - donut
+        - easyocr_ocr
+        - florence2_ocr
+        - glm_ocr
+        - google_lens_exp
+        - google_vision
+        - got_ocr2
+        - hunyuan_ocr
+        - internvl2_ocr
+        - internvl3_ocr
+        - lighton_ocr
+        - llm_ocr
+        - macos_ocr
+        - manga_ocr
+        - manga_ocr_mobile
+        - minicpm_ocr
+        - mit32px
+        - mit48px
+        - mit48px_ctc
+        - mmocr_ocr
+        - nanonets_ocr
+        - nemotron_ocr
+        - none_ocr
+        - ocean_ocr
+        - ocrflux
+        - olm_ocr
+        - one_ocr
+        - paddle_ocr
+        - paddle_rec_v5
+        - PaddleOCRVLManga
+        - paddle_vl
+        - paddleocr_vl_hf
+        - qwen2_vl_ocr_2b
+        - qwen2vl_7b
+        - stariver_ocr
+        - surya_ocr
+        - trocr
+        - windows_ocr
+  - type: dropdown
+    attributes:
+      label: Inpainter
+      options:
+        - Not applicable
+        - aot
+        - cuhk_manga_inpaint
+        - diffusers_sd2_inpaint
+        - diffusers_sd_inpaint
+        - diffusers_sdxl_inpaint
+        - dreamshaper_inpaint
+        - fluently_v4_inpaint
+        - flux_fill
+        - kandinsky_inpaint
+        - lama_large_512px
+        - lama_manga_onnx
+        - lama_mpe
+        - lama_onnx
+        - mat
+        - opencv-tela
+        - patchmatch
+        - qwen_image_edit
+        - repaint
+        - simple_lama
+  - type: dropdown
+    attributes:
+      label: Translator
+      options:
+        - Not applicable
+        - Baidu
+        - Caiyun
+        - ChatGPT
+        - ChatGPT_exp
+        - Copy Source
+        - DeepL
+        - DeepL Free
+        - DeepLX API
+        - ezTrans
+        - google
+        - LLM_API_Translator
+        - m2m100
+        - nllb200
+        - No translator (skip)
+        - opus_mt
+        - Papago
+        - Sakura
+        - Sugoi
+        - t5_mt
+        - text-generation-webui
+        - TranslatorsPack
+        - Youdao
+        - Yandex
+        - Yandex-FOSWLY
+  - type: dropdown
+    attributes:
+      label: Dual text detection (secondary detector)
+      description: Only if you use "Run second detector" and the bug involves it.
+      options:
+        - Not applicable / not used
+        - callisto_ocr_det
+        - ctd
+        - craft_det
+        - dptext_detr
+        - easyocr_det
+        - hf_object_det
+        - hunyuan_ocr_det
+        - magi_det
+        - mmocr_det
+        - olm_ocr_det
+        - paddle_det
+        - paddle_det_v5
+        - qwen2_vl_ocr_2b_det
+        - stariver_ocr
+        - surya_det
+        - swintextspotter_v2
+        - textmamba_det
+        - ysgyolo
+  - type: textarea
+    attributes:
+      label: Screenshot
+      description: |
+        If possible, attach a screenshot (drag and drop image).
+  - type: textarea
+    attributes:
+      label: Logs
+      description: |
+        Paste the log output here (auto-formatted as code block).
+      render: shell
+  - type: textarea
+    attributes:
+      label: Additional Information
+      description: |
+        Any other relevant details (config, project type, etc.). Dev mode is under **Config → General → Startup → Dev mode (show all modules)** if a module is missing from dropdowns.
